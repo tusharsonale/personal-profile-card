@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fc">
+  <meta name="description" content="Personal profile card for Tushar Sonale, aspiring software and cloud engineer.">
+  <title>Tushar Sonale — Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f7fc;
+      --card: rgba(255, 255, 255, .91);
+      --text: #172238;
+      --muted: #65728a;
+      --line: #e5e9f2;
+      --accent: #5548d9;
+      --accent-soft: #f0efff;
+      --accent-border: #dcd9ff;
+      --glow-a: rgba(106, 99, 238, .13);
+      --glow-b: rgba(42, 173, 151, .10);
+      --shadow: 0 28px 80px rgba(31, 43, 74, .13), 0 3px 12px rgba(31, 43, 74, .04);
+      --hover-shadow: 0 34px 88px rgba(31, 43, 74, .18), 0 4px 14px rgba(31, 43, 74, .06);
+      --button: #5548d9;
+      --button-hover: #4438c3;
+      --success: #16876f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: clamp(18px, 4vw, 40px);
+      color: var(--text);
+      background: radial-gradient(ellipse at 12% 12%, var(--glow-a) 0, transparent 36%),
+                  radial-gradient(ellipse at 90% 85%, var(--glow-b) 0, transparent 34%), var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .3s ease, color .3s ease;
+    }
+    body.dark {
+      color-scheme: dark;
+      --page: #101522;
+      --card: rgba(24, 31, 47, .94);
+      --text: #f3f5fb;
+      --muted: #a5afc4;
+      --line: #343c50;
+      --accent: #aaa1ff;
+      --accent-soft: #292844;
+      --accent-border: #47436e;
+      --glow-a: rgba(118, 105, 235, .18);
+      --glow-b: rgba(42, 173, 151, .12);
+      --shadow: 0 28px 80px rgba(0, 0, 0, .38), 0 3px 12px rgba(0, 0, 0, .15);
+      --hover-shadow: 0 34px 88px rgba(0, 0, 0, .48), 0 4px 14px rgba(0, 0, 0, .2);
+      --button: #7166e8;
+      --button-hover: #8178f1;
+      --success: #28a78a;
+    }
+    button { font: inherit; }
+    .profile-card {
+      width: min(100%, 560px);
+      position: relative;
+      overflow: hidden;
+      padding: clamp(25px, 6vw, 46px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      transition: background .3s ease, border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+      animation: appear .65s ease both;
+    }
+    .profile-card:hover { transform: translateY(-4px); box-shadow: var(--hover-shadow); }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(30px, 6vw, 44px); }
+    .eyebrow { margin: 0; color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    .theme-toggle {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 15px; color: var(--text);
+      background: var(--card); cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .theme-toggle:hover { transform: rotate(-12deg) scale(1.06); background: var(--accent-soft); }
+    .theme-toggle:focus-visible, .copy-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .avatar {
+      width: 76px; height: 76px; display: grid; place-items: center; margin-bottom: 24px;
+      border: 1px solid rgba(255,255,255,.35); border-radius: 23px; color: white; font-size: 1.55rem; font-weight: 800; letter-spacing: -.05em;
+      background: linear-gradient(135deg, #8175ff, #4c44bd); box-shadow: 0 12px 28px rgba(98, 86, 232, .28);
+    }
+    h1 { margin: 0; font-size: clamp(2.15rem, 7vw, 2.85rem); line-height: 1.06; letter-spacing: -.06em; }
+    .role { max-width: 34rem; margin: 13px 0 0; color: var(--muted); font-size: clamp(1rem, 2.8vw, 1.1rem); line-height: 1.65; }
+    .divider { height: 1px; margin: 32px 0 27px; background: var(--line); }
+    .section-label { margin: 0 0 15px; color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 11px; }
+    .skill {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 10px 15px; border: 1px solid var(--accent-border); border-radius: 12px;
+      color: var(--text); background: var(--accent-soft); font-size: .88rem; font-weight: 680;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .skill::before { width: 7px; height: 7px; content: ""; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(85, 72, 217, .13); }
+    .skill:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 16px rgba(85, 72, 217, .10); }
+    .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .email-note { min-width: 0; }
+    .email-note .section-label { margin-bottom: 0; }
+    .email-value { display: block; margin-top: 7px; overflow-wrap: anywhere; color: var(--text); font-size: .92rem; }
+    .copy-button {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 17px; border: 0; border-radius: 13px; color: white; background: var(--button);
+      font-size: .9rem; font-weight: 700; cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      box-shadow: 0 8px 20px rgba(85, 72, 217, .22);
+    }
+    .copy-button:hover { transform: translateY(-2px); background: var(--button-hover); box-shadow: 0 12px 24px rgba(85, 72, 217, .3); }
+    .copy-button.copied, .copy-button.copied:hover { background: var(--success); }
+    .copy-button:disabled { cursor: wait; opacity: .78; transform: none; }
+    .copy-button svg, .theme-toggle svg { width: 18px; height: 18px; }
+    .toast { min-height: 1.3em; margin: 12px 0 0; color: var(--muted); font-size: .82rem; text-align: right; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 480px) {
+      body { padding: 16px; }
+      .profile-card { border-radius: 23px; }
+      .topbar { margin-bottom: 30px; }
+      .contact-row { align-items: stretch; flex-direction: column; gap: 18px; }
+      .copy-button { width: 100%; }
+      .toast { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <div class="topbar">
+      <p class="eyebrow">Personal profile</p>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+    </div>
+
+    <section aria-label="Profile introduction">
+      <div class="avatar" aria-hidden="true">TS</div>
+      <h1 id="profile-name">Tushar Sonale</h1>
+      <p class="role">Aspiring Software &amp; Cloud Engineer</p>
+    </section>
+
+    <div class="divider"></div>
+    <section aria-labelledby="skills-heading">
+      <h2 class="section-label" id="skills-heading">Technical skills</h2>
+      <div class="skills">
+        <span class="skill">Python</span><span class="skill">Java</span><span class="skill">JavaScript</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+    <section class="contact-row" aria-label="Contact details">
+      <div class="email-note">
+        <p class="section-label">Email</p>
+        <span class="email-value" id="emailAddress">stusharsonale8055@gmail.com</span>
+      </div>
+      <button class="copy-button" id="copyButton" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        <span>Copy email</span>
+      </button>
+    </section>
+    <p class="toast" id="copyStatus" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    const copyButton = document.getElementById('copyButton');
+    const copyStatus = document.getElementById('copyStatus');
+    let copyFeedbackTimer;
+
+    function setTheme(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      themeColorMeta.setAttribute('content', isDark ? '#101522' : '#f5f7fc');
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeIcon.innerHTML = isDark
+        ? '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+      try { localStorage.setItem('profile-theme', isDark ? 'dark' : 'light'); } catch (_) { /* Storage may be unavailable in private contexts. */ }
+    }
+
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('profile-theme'); } catch (_) { savedTheme = null; }
+    setTheme(savedTheme === 'dark');
+    themeToggle.addEventListener('click', () => setTheme(!document.body.classList.contains('dark')));
+
+    async function copyTextToClipboard(text) {
+      // The async Clipboard API requires a secure context (HTTPS or localhost).
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return;
+        } catch (_) {
+          // Try the legacy copy method if browser permissions reject the modern API.
+        }
+      }
+
+      // Legacy fallback for browsers that support document.execCommand.
+      const temporaryInput = document.createElement('textarea');
+      temporaryInput.value = text;
+      temporaryInput.setAttribute('readonly', '');
+      temporaryInput.style.position = 'fixed';
+      temporaryInput.style.opacity = '0';
+      temporaryInput.style.pointerEvents = 'none';
+      document.body.appendChild(temporaryInput);
+      temporaryInput.select();
+      temporaryInput.setSelectionRange(0, temporaryInput.value.length);
+
+      let copied = false;
+      try {
+        copied = typeof document.execCommand === 'function' && document.execCommand('copy');
+      } finally {
+        temporaryInput.remove();
+      }
+      if (!copied) throw new Error('Clipboard copy is not supported in this browser context.');
+    }
+
+    function showCopyFeedback(message, wasCopied) {
+      window.clearTimeout(copyFeedbackTimer);
+      copyStatus.textContent = message;
+      copyButton.querySelector('span').textContent = wasCopied ? 'Copied!' : 'Copy email';
+      copyButton.classList.toggle('copied', wasCopied);
+      copyFeedbackTimer = window.setTimeout(() => {
+        copyStatus.textContent = '';
+        copyButton.querySelector('span').textContent = 'Copy email';
+        copyButton.classList.remove('copied');
+      }, 2500);
+    }
+
+    copyButton.addEventListener('click', async () => {
+      const email = document.getElementById('emailAddress').textContent.trim();
+      if (!email) {
+        showCopyFeedback('No email address is configured yet.', false);
+        return;
+      }
+
+      copyButton.disabled = true;
+      try {
+        await copyTextToClipboard(email);
+        showCopyFeedback('Email address copied to clipboard.', true);
+      } catch (_) {
+        showCopyFeedback('Could not access the clipboard. You can select the email above and copy it.', false);
+      } finally {
+        copyButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
